@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>SamanthaLLMServer</AssemblyName>
+    <RootNamespace>SamanthaLLMServer</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Local LLM Support — source local (fixes wildcard download bug) -->
+    <ProjectReference Include="..\ElBruno.LocalLLMs\src\ElBruno.LocalLLMs\ElBruno.LocalLLMs.csproj" />
+
+    <!-- Fix: ExcludeAssets=native evita que el DLL CPU-only de ElBruno.LocalLLMs
+         sobreescriba el DLL CUDA al copiar al output. -->
+    <PackageReference Include="Microsoft.ML.OnnxRuntimeGenAI" Version="0.12.2">
+      <ExcludeAssets>native</ExcludeAssets>
+    </PackageReference>
+    <!-- GPU: CUDA — para GTX 1050 Ti (Pascal CC 6.1, CUDA 12.x) -->
+    <PackageReference Include="Microsoft.ML.OnnxRuntimeGenAI.Cuda" Version="0.12.2" />
+
+    <!-- Swagger/OpenAPI -->
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="7.3.1" />
+  </ItemGroup>
+
+</Project>
